@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Консультаційний центр</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">Консультаційний центр</a>
+            <a href="index.html" class="btn btn-secondary">На Головну</a>
+        </div>
+    </header>
+
+    <main class="appointment-page">
+        <div class="container">
+            <h2>Оформлення запису</h2>
+            
+            <div class="grid-layout">
+                
+                <div class="col-main">
+                    <div class="card">
+                        <h3>Крок 1: Оберіть фахівця</h3>
+                        <p style="margin-bottom: 20px; color: #666;">Натисніть на картку, щоб вибрати</p>
+
+                        <div class="specialist-card" onclick="selectDoctor(this, 'Анна Коваль', 750)">
+                            <div style="display: flex; align-items: center;">
+                                <div class="specialist-avatar" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+                                <div class="specialist-info">
+                                    <h4>Анна Ковальчук</h4>
+                                    <p>Сімейний психолог</p>
+                                </div>
+                            </div>
+                            <div class="price">550 грн</div>
+                        </div>
+
+                        <div class="specialist-card" onclick="selectDoctor(this, 'Іван Петренко', 1200)">
+                            <div style="display: flex; align-items: center;">
+                                <div class="specialist-avatar" style="background-image: url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+                                <div class="specialist-info">
+                                    <h4>Іван Терлецький</h4>
+                                    <p>Хірург-консультант</p>
+                                </div>
+                            </div>
+                            <div class="price">1000 грн</div>
+                        </div>
+
+                        <div class="specialist-card" onclick="selectDoctor(this, 'Олена Сидоренко', 900)">
+                            <div style="display: flex; align-items: center;">
+                                <div class="specialist-avatar" style="background-image: url('https://randomuser.me/api/portraits/women/68.jpg');"></div>
+                                <div class="specialist-info">
+                                    <h4>Олена Довбош</h4>
+                                    <p>Сімейний лікар</p>
+                                </div>
+                            </div>
+                            <div class="price">900 грн</div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-sidebar">
+                    <div class="card summary-box" style="position: sticky; top: 20px;">
+                        <h3>Ваше замовлення</h3>
+                        
+                        <div class="summary-row">
+                            <span>Фахівець:</span>
+                            <strong id="sum-name">—</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Спеціалізація:</span>
+                            <span id="sum-type">...</span>
+                        </div>
+
+                        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+                        <h3>Крок 2: Час</h3>
+                        <div class="time-slots-grid">
+                            <button class="btn-time" onclick="selectTime(this)">10:00</button>
+                            <button class="btn-time" onclick="selectTime(this)">11:30</button>
+                            <button class="btn-time" onclick="selectTime(this)">13:00</button>
+                            <button class="btn-time  onclick="selectTime(this)">14:30</button>
+                            <button class="btn-time" onclick="selectTime(this)">16:00</button>
+                            <button class="btn-time" onclick="selectTime(this)">17:30</button>
+                        </div>
+                        <p id="time-error" style="color: red; font-size: 12px; display: none; margin-top: 5px;">Оберіть час!</p>
+
+                        <div class="total-price" id="sum-price">0 грн</div>
+
+                        <button id="pay-btn" class="btn btn-primary" style="margin-top: 20px;" disabled onclick="openModal()">Перейти до оплати</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: var(--color-success);">Бронювання підтверджено!</h3>
+            <p>Ви записані до: <strong id="final-name"></strong></p>
+            <p>На час: <strong id="final-time"></strong></p>
+            <p>До сплати: <strong id="final-price"></strong></p>
+            <button class="btn btn-primary" onclick="closeModal()" style="margin-top: 20px;">Зрозуміло</button>
+        </div>
+    </div>
+</body>
+</html>
